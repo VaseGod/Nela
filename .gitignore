@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Turbo
+.turbo/
+
+# Testing
+coverage/
+
+# Docker
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+
+# Recordings
+recordings/
+*.skill
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars

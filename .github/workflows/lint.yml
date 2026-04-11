@@ -1,0 +1,32 @@
+name: Lint Python
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "infra/**/*.py"
+  pull_request:
+    branches: [main]
+    paths:
+      - "infra/**/*.py"
+
+permissions:
+  contents: read
+
+jobs:
+  ruff:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Run ruff
+        run: ruff check infra/ --output-format=github

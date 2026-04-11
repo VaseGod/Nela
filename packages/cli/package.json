@@ -1,0 +1,41 @@
+{
+  "name": "@nela/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "agent": "./dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "lint": "eslint src/",
+    "clean": "rm -rf dist .turbo"
+  },
+  "dependencies": {
+    "@nela/core": "workspace:*",
+    "@nela/model-server": "workspace:*",
+    "@nela/memory": "workspace:*",
+    "@nela/orchestrator": "workspace:*",
+    "@nela/os-agent": "workspace:*",
+    "commander": "^12.1.0",
+    "inquirer": "^12.3.0",
+    "chalk": "^5.4.0",
+    "ora": "^8.1.0",
+    "dotenv": "^16.4.0",
+    "zod": "^3.24.0",
+    "pino": "^9.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

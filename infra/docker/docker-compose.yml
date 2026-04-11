@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: nela-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nela
+      POSTGRES_USER: nela
+      POSTGRES_PASSWORD: nela
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nela -d nela"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  litellm:
+    build:
+      context: .
+      dockerfile: litellm.Dockerfile
+    container_name: nela-litellm
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    env_file:
+      - ../../.env
+    volumes:
+      - ./litellm_config.yaml:/app/litellm_config.yaml:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+    driver: local

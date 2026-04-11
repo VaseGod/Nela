@@ -1,0 +1,32 @@
+# LiteLLM Proxy Configuration
+# See: https://docs.litellm.ai/docs/proxy/configs
+
+model_list:
+  - model_name: default
+    litellm_params:
+      model: ollama/gemma3:4b
+      api_base: http://host.docker.internal:11434
+
+  # Uncomment and configure for additional providers:
+  #
+  # - model_name: gpt-4o
+  #   litellm_params:
+  #     model: openai/gpt-4o
+  #     api_key: os.environ/MODEL_API_KEY
+  #
+  # - model_name: claude-sonnet
+  #   litellm_params:
+  #     model: anthropic/claude-sonnet-4-20250514
+  #     api_key: os.environ/MODEL_API_KEY
+  #
+  # - model_name: vllm-local
+  #   litellm_params:
+  #     model: openai/meta-llama/Llama-3.1-8B-Instruct
+  #     api_base: http://vllm:8000/v1
+
+litellm_settings:
+  drop_params: true
+  set_verbose: false
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

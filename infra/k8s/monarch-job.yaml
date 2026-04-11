@@ -1,0 +1,52 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: monarch-distributed-job
+  namespace: nela
+  labels:
+    app: nela
+    component: monarch
+spec:
+  parallelism: 4
+  completions: 4
+  completionMode: Indexed
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        app: nela
+        component: monarch-worker
+    spec:
+      serviceAccountName: monarch-sa
+      restartPolicy: OnFailure
+      containers:
+        - name: monarch-worker
+          image: nela/monarch-worker:latest
+          resources:
+            requests:
+              cpu: "2"
+              memory: "4Gi"
+            limits:
+              cpu: "4"
+              memory: "8Gi"
+          env:
+            - name: JOB_INDEX
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.annotations['batch.kubernetes.io/job-completion-index']
+            - name: REDIS_URL
+              valueFrom:
+                secretKeyRef:
+                  name: nela-secrets
+                  key: redis-url
+            - name: PG_CONNECTION_STRING
+              valueFrom:
+                secretKeyRef:
+                  name: nela-secrets
+                  key: pg-connection-string
+          volumeMounts:
+            - name: shared-data
+              mountPath: /data
+      volumes:
+        - name: shared-data
+          emptyDir: {}

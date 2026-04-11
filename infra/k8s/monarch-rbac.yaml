@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nela
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: monarch-sa
+  namespace: nela
+  labels:
+    app: nela
+    component: monarch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: monarch-role
+  labels:
+    app: nela
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "services", "configmaps"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list", "watch", "create", "update", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: monarch-rolebinding
+  labels:
+    app: nela
+subjects:
+  - kind: ServiceAccount
+    name: monarch-sa
+    namespace: nela
+roleRef:
+  kind: ClusterRole
+  name: monarch-role
+  apiGroup: rbac.authorization.k8s.io
