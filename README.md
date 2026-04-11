@@ -10,6 +10,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue.svg)](https://www.typescriptlang.org)
 
 *Decompose complex tasks into subtasks. Delegate to specialized agents. Self-correct from failures.*
+*Nela is an autonomous multi-agent orchestration framework built with Node.js and TypeScript. It is designed to handle complex workflows by decomposing tasks into manageable subtasks, delegating them to specialized agents, and automatically self-correcting upon failure. Nela's architecture includes a unified Model Server (supporting providers like Ollama, OpenAI, and Anthropic), a vector-based memory system using Postgres, and a dedicated OS Agent for recording and replaying UI interactions via nut-js. Everything is tied together and managed through a comprehensive command-line interface.*
 
 </div>
 
